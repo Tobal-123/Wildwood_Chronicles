@@ -22,7 +22,7 @@ public final class ModItems {
             () -> new ForgeSpawnEggItem(ModEntities.PUDU, 0x6E3B22, 0x2E1C12, new Item.Properties()));
 
     private static final List<RegistryObject<Item>> SPECIES_EGGS = Arrays.stream(Species.values())
-            .map(species -> ITEMS.register(species.id() + "_spawn_egg",
+            .<RegistryObject<Item>>map(species -> ITEMS.register(species.id() + "_spawn_egg",
                     () -> new ForgeSpawnEggItem(ModEntities.SPECIES.get(species),
                             species.eggBase, species.eggSpots, new Item.Properties())))
             .toList();
@@ -31,7 +31,7 @@ public final class ModItems {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(RED_DEER_SPAWN_EGG);
             event.accept(PUDU_SPAWN_EGG);
-            SPECIES_EGGS.forEach(event::accept);
+            SPECIES_EGGS.forEach(egg -> event.accept(egg));
         }
     }
 
