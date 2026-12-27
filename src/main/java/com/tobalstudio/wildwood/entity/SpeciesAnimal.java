@@ -1,6 +1,11 @@
 package com.tobalstudio.wildwood.entity;
 
+import com.tobalstudio.wildwood.entity.ai.CacheSeedGoal;
 import com.tobalstudio.wildwood.entity.ai.HerdGoal;
+import com.tobalstudio.wildwood.entity.ai.PeckTrunkGoal;
+import com.tobalstudio.wildwood.entity.ai.RefugeGoal;
+import com.tobalstudio.wildwood.registry.ModSounds;
+import net.minecraft.world.entity.LivingEntity;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -74,6 +79,26 @@ public class SpeciesAnimal extends WildwoodAnimal {
             goalSelector.addGoal(4, new AvoidEntityGoal<>(this, Player.class, 8.0F, 1.0D, 1.4D,
                     player -> EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(player) && !player.isShiftKeyDown()));
         }
+        if (species == Species.WOODPECKER || species == Species.MAGELLANIC_WOODPECKER) {
+            goalSelector.addGoal(7, new PeckTrunkGoal(this));
+        }
+        if (species == Species.RED_SQUIRREL) {
+            goalSelector.addGoal(7, new CacheSeedGoal(this));
+        }
+        if (!species.is("hunt")) {
+            // small prey keep away from hunting species
+            goalSelector.addGoal(3, new AvoidEntityGoal<>(this, SpeciesAnimal.class, 7.0F, 1.2D, 1.5D,
+                    other -> getType().is(PREY) && ((SpeciesAnimal) other).species().is("hunt")));
+        }
+        if (species.is("burrow")) {
+            goalSelector.addGoal(4, new RefugeGoal(this, "burrow"));
+        }
+        if (species.is("rock")) {
+            goalSelector.addGoal(4, new RefugeGoal(this, "rock_crevice"));
+        }
+        if (species.is("hollow")) {
+            goalSelector.addGoal(4, new RefugeGoal(this, "hollow_log"));
+        }
         if (species.is("herd")) {
             goalSelector.addGoal(7, new HerdGoal(this));
         }
@@ -82,6 +107,23 @@ public class SpeciesAnimal extends WildwoodAnimal {
             targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Animal.class, 400, true, false,
                     prey -> prey.getType().is(PREY) && prey.getType() != getType()));
         }
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        // a curled hedgehog is protected by its spines
+        if (species() == Species.HEDGEHOG && getAction() == Action.REST) {
+            amount *= 0.25F;
+        }
+        boolean damaged = super.hurt(source, amount);
+        if (damaged && !level().isClientSide && species().is("herd")
+                && source.getEntity() instanceof LivingEntity attacker) {
+            for (SpeciesAnimal other : level().getEntitiesOfClass(SpeciesAnimal.class,
+                    getBoundingBox().inflate(16.0D, 6.0D, 16.0D), o -> o != this && o.getType() == getType())) {
+                other.setLastHurtByMob(attacker);
+            }
+        }
+        return damaged;
     }
 
     @Override
@@ -107,6 +149,23 @@ public class SpeciesAnimal extends WildwoodAnimal {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!level().isClientSide) {
+            // hedgehogs curl up when someone gets close
+            if (species() == Species.HEDGEHOG && tickCount % 10 == 0) {
+                boolean threatened = level().getNearestPlayer(getX(), getY(), getZ(), 3.0D,
+                        EntitySelector.NO_CREATIVE_OR_SPECTATOR) != null;
+                if (threatened) {
+                    getNavigation().stop();
+                    setAction(Action.REST);
+                } else if (getAction() == Action.REST && !level().isDay()) {
+                    setAction(Action.NONE);
+                }
+            }
+            if (species().id().endsWith("frog") && onGround() && !getNavigation().isDone()
+                    && random.nextInt(12) == 0) {
+                getJumpControl().jump();
+            }
+        }
         // birds glide down instead of dropping
         if (species().is("fly") && !onGround() && getDeltaMovement().y < 0.0D) {
             setDeltaMovement(getDeltaMovement().multiply(1.0D, 0.6D, 1.0D));
@@ -121,13 +180,25 @@ public class SpeciesAnimal extends WildwoodAnimal {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        boolean day = level().isDay();
-        return species().is("night") && day ? null : species().sound;
+        if (species().is("night") && level().isDay()) {
+            return null;
+        }
+        if (species() == Species.CHUCAO) {
+            return ModSounds.CHUCAO.get();
+        }
+        if (species().id().endsWith("frog")) {
+            return ModSounds.FROGS.get();
+        }
+        if (species() == Species.ROBIN || species() == Species.WREN || species() == Species.BLACKBIRD) {
+            return ModSounds.SONGBIRD.get();
+        }
+        return species().sound;
     }
 
     @Override
     public int getAmbientSoundInterval() {
-        return species().is("fly") ? 240 : 400;
+        boolean rainyFrog = species().id().endsWith("frog") && level().isRaining();
+        return rainyFrog ? 100 : species().is("fly") ? 240 : 400;
     }
 
     @Override

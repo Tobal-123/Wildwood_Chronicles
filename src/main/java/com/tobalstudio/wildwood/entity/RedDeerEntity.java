@@ -1,6 +1,7 @@
 package com.tobalstudio.wildwood.entity;
 
 import com.tobalstudio.wildwood.entity.ai.HerdGoal;
+import com.tobalstudio.wildwood.entity.ai.RutGoal;
 import com.tobalstudio.wildwood.registry.ModEntities;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySelector;
@@ -44,6 +45,7 @@ public class RedDeerEntity extends WildwoodAnimal {
         goalSelector.addGoal(4, new AvoidEntityGoal<>(this, Player.class, 12.0F, 1.2D, 1.7D,
                 player -> player.isSprinting() && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(player)));
         goalSelector.addGoal(7, new HerdGoal(this));
+        goalSelector.addGoal(6, new RutGoal(this));
     }
 
     @Override

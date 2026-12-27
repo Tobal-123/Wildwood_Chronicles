@@ -1,5 +1,6 @@
 package com.tobalstudio.wildwood.entity.ai;
 
+import com.tobalstudio.wildwood.entity.SpeciesAnimal;
 import com.tobalstudio.wildwood.entity.WildwoodAnimal;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
@@ -15,13 +16,18 @@ public class SeekShelterGoal extends Goal {
         setFlags(EnumSet.of(Goal.Flag.MOVE));
     }
 
+    private boolean needsCover() {
+        boolean nocturnal = animal instanceof SpeciesAnimal other && other.species().is("night");
+        return animal.level().isThundering() || nocturnal && animal.level().isDay();
+    }
+
     private boolean exposed(BlockPos pos) {
         return animal.level().canSeeSky(pos);
     }
 
     @Override
     public boolean canUse() {
-        if (!animal.level().isThundering() || animal.getRandom().nextInt(reducedTickDelay(20)) != 0) {
+        if (!needsCover() || animal.getRandom().nextInt(reducedTickDelay(20)) != 0) {
             return false;
         }
         if (!exposed(animal.blockPosition())) {
@@ -43,7 +49,7 @@ public class SeekShelterGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         // give up if the path ended and the animal is still in the open
-        return animal.level().isThundering()
+        return needsCover()
                 && (!animal.getNavigation().isDone() || !exposed(animal.blockPosition()));
     }
 

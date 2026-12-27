@@ -6,10 +6,14 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
 
 public class CervidModel<T extends WildwoodAnimal> extends HierarchicalModel<T> {
     private final ModelPart root, body, neck, head, tail, antlers, earLeft, earRight;
     private final ModelPart[] legs;
+    private final List<ModelPart> costume = new ArrayList<>(); // easter egg, red deer only
     private final float legLength, grazeAngle;
 
     public CervidModel(ModelPart root, float legLength, float grazeAngle) {
@@ -23,9 +27,22 @@ public class CervidModel<T extends WildwoodAnimal> extends HierarchicalModel<T> 
         antlers = head.getChild("antlers");
         earLeft = head.getChild("ear_left");
         earRight = head.getChild("ear_right");
+        for (String name : new String[] {"glasses"}) {
+            addCostume(head, name);
+        }
+        addCostume(neck, "scarf");
+        addCostume(neck, "scarf_end");
         // order matters for the walk cycle: diagonal pairs move together
         legs = new ModelPart[] {root.getChild("leg_fr"), root.getChild("leg_fl"),
                 root.getChild("leg_br"), root.getChild("leg_bl")};
+    }
+
+    private void addCostume(ModelPart parent, String name) {
+        try {
+            costume.add(parent.getChild(name));
+        } catch (NoSuchElementException ignored) {
+            // other species do not have these parts
+        }
     }
 
     @Override
@@ -40,6 +57,9 @@ public class CervidModel<T extends WildwoodAnimal> extends HierarchicalModel<T> 
         float graze = entity.getGrazeAmount(partial);
         float rest = entity.getRestAmount(partial);
         antlers.visible = entity.isMale() && !entity.isBaby();
+
+        boolean flipendo = entity.hasCustomName() && entity.getName().getString().trim().equalsIgnoreCase("Flipendo");
+        costume.forEach(part -> part.visible = flipendo);
 
         float neckBase = neck.xRot;
         neck.xRot = Mth.lerp(graze, neckBase + Mth.sin(age * 0.07F) * 0.03F, grazeAngle);
@@ -116,7 +136,79 @@ public class CervidModel<T extends WildwoodAnimal> extends HierarchicalModel<T> 
         PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create()
                         .texOffs(84, 25).addBox(-1.500F, 0.000F, -0.500F, 3.000F, 4.000F, 2.000F),
                 PartPose.offsetAndRotation(0.000F, 5.000F, 8.500F, 0.524F, 0.000F, 0.000F));
-        return LayerDefinition.create(mesh, 128, 64);
+        head.addOrReplaceChild("glasses", CubeListBuilder.create()
+                        .texOffs(0, 64).addBox(-3.050F, -4.750F, -2.800F, 0.550F, 0.500F, 1.600F)
+                        .texOffs(0, 64).addBox(-3.050F, -1.750F, -2.800F, 0.550F, 0.500F, 1.600F)
+                        .texOffs(0, 64).addBox(-3.050F, -3.800F, -3.750F, 0.550F, 1.600F, 0.500F)
+                        .texOffs(0, 64).addBox(-3.050F, -3.800F, -0.750F, 0.550F, 1.600F, 0.500F)
+                        .texOffs(0, 64).addBox(-3.050F, -4.400F, -3.400F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(-3.050F, -4.400F, -1.250F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(-3.050F, -2.250F, -3.400F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(-3.050F, -2.250F, -1.250F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(-3.050F, -3.300F, -4.550F, 0.550F, 0.400F, 0.950F)
+                        .texOffs(0, 64).addBox(-3.050F, -3.300F, -0.400F, 0.550F, 0.400F, 1.600F)
+                        .texOffs(0, 64).addBox(2.500F, -4.750F, -2.800F, 0.550F, 0.500F, 1.600F)
+                        .texOffs(0, 64).addBox(2.500F, -1.750F, -2.800F, 0.550F, 0.500F, 1.600F)
+                        .texOffs(0, 64).addBox(2.500F, -3.800F, -3.750F, 0.550F, 1.600F, 0.500F)
+                        .texOffs(0, 64).addBox(2.500F, -3.800F, -0.750F, 0.550F, 1.600F, 0.500F)
+                        .texOffs(0, 64).addBox(2.500F, -4.400F, -3.400F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(2.500F, -4.400F, -1.250F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(2.500F, -2.250F, -3.400F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(2.500F, -2.250F, -1.250F, 0.550F, 0.650F, 0.650F)
+                        .texOffs(0, 64).addBox(2.500F, -3.300F, -4.550F, 0.550F, 0.400F, 0.950F)
+                        .texOffs(0, 64).addBox(2.500F, -3.300F, -0.400F, 0.550F, 0.400F, 1.600F)
+                        .texOffs(0, 64).addBox(-3.050F, -3.300F, -4.550F, 6.100F, 0.400F, 0.500F),
+                PartPose.ZERO);
+        neck.addOrReplaceChild("scarf", CubeListBuilder.create()
+                        .texOffs(24, 64).addBox(-3.000F, -7.000F, -3.100F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(48, 64).addBox(-2.080F, -7.080F, -3.180F, 1.160F, 2.160F, 1.260F)
+                        .texOffs(24, 64).addBox(-1.000F, -7.000F, -3.100F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(24, 64).addBox(0.000F, -7.000F, -3.100F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(48, 64).addBox(0.920F, -7.080F, -3.180F, 1.160F, 2.160F, 1.260F)
+                        .texOffs(24, 64).addBox(2.000F, -7.000F, -3.100F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(24, 64).addBox(-3.000F, -7.000F, 2.000F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(48, 64).addBox(-2.080F, -7.080F, 1.920F, 1.160F, 2.160F, 1.260F)
+                        .texOffs(24, 64).addBox(-1.000F, -7.000F, 2.000F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(24, 64).addBox(0.000F, -7.000F, 2.000F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(48, 64).addBox(0.920F, -7.080F, 1.920F, 1.160F, 2.160F, 1.260F)
+                        .texOffs(24, 64).addBox(2.000F, -7.000F, 2.000F, 1.000F, 2.000F, 1.100F)
+                        .texOffs(24, 64).addBox(-3.100F, -7.000F, -2.000F, 1.100F, 2.000F, 1.000F)
+                        .texOffs(48, 64).addBox(-3.180F, -7.080F, -1.080F, 1.260F, 2.160F, 1.160F)
+                        .texOffs(24, 64).addBox(-3.100F, -7.000F, 0.000F, 1.100F, 2.000F, 1.000F)
+                        .texOffs(24, 64).addBox(-3.100F, -7.000F, 1.000F, 1.100F, 2.000F, 1.000F)
+                        .texOffs(24, 64).addBox(2.000F, -7.000F, -2.000F, 1.100F, 2.000F, 1.000F)
+                        .texOffs(48, 64).addBox(1.920F, -7.080F, -1.080F, 1.260F, 2.160F, 1.160F)
+                        .texOffs(24, 64).addBox(2.000F, -7.000F, 0.000F, 1.100F, 2.000F, 1.000F)
+                        .texOffs(24, 64).addBox(2.000F, -7.000F, 1.000F, 1.100F, 2.000F, 1.000F)
+                        .texOffs(24, 64).addBox(-2.700F, -5.200F, -2.800F, 0.900F, 1.000F, 0.800F)
+                        .texOffs(48, 64).addBox(-1.880F, -5.280F, -2.880F, 1.060F, 1.160F, 0.960F)
+                        .texOffs(24, 64).addBox(-0.900F, -5.200F, -2.800F, 0.900F, 1.000F, 0.800F)
+                        .texOffs(24, 64).addBox(-0.000F, -5.200F, -2.800F, 0.900F, 1.000F, 0.800F)
+                        .texOffs(48, 64).addBox(0.820F, -5.280F, -2.880F, 1.060F, 1.160F, 0.960F)
+                        .texOffs(24, 64).addBox(1.800F, -5.200F, -2.800F, 0.900F, 1.000F, 0.800F)
+                        .texOffs(24, 64).addBox(-0.200F, -6.400F, -3.900F, 2.200F, 2.000F, 0.900F),
+                PartPose.ZERO);
+        neck.addOrReplaceChild("scarf_end", CubeListBuilder.create()
+                        .texOffs(24, 64).addBox(-0.400F, -4.600F, -3.900F, 1.300F, 0.900F, 0.600F)
+                        .texOffs(48, 64).addBox(-0.480F, -3.780F, -3.980F, 1.460F, 1.060F, 0.760F)
+                        .texOffs(24, 64).addBox(-0.400F, -2.800F, -3.900F, 1.300F, 0.900F, 0.600F)
+                        .texOffs(24, 64).addBox(-0.400F, -1.900F, -3.900F, 1.300F, 0.900F, 0.600F)
+                        .texOffs(48, 64).addBox(-0.480F, -1.080F, -3.980F, 1.460F, 0.560F, 0.760F)
+                        .texOffs(24, 64).addBox(-0.400F, -0.600F, -3.800F, 0.300F, 0.700F, 0.400F)
+                        .texOffs(48, 64).addBox(0.100F, -0.600F, -3.800F, 0.300F, 0.700F, 0.400F)
+                        .texOffs(24, 64).addBox(0.600F, -0.600F, -3.800F, 0.300F, 0.700F, 0.400F)
+                        .texOffs(24, 64).addBox(1.000F, -4.600F, -4.300F, 1.300F, 0.900F, 0.600F)
+                        .texOffs(48, 64).addBox(0.920F, -3.780F, -4.380F, 1.460F, 1.060F, 0.760F)
+                        .texOffs(24, 64).addBox(1.000F, -2.800F, -4.300F, 1.300F, 0.900F, 0.600F)
+                        .texOffs(24, 64).addBox(1.000F, -1.900F, -4.300F, 1.300F, 0.900F, 0.600F)
+                        .texOffs(48, 64).addBox(0.920F, -1.080F, -4.380F, 1.460F, 1.060F, 0.760F)
+                        .texOffs(24, 64).addBox(1.000F, -0.100F, -4.300F, 1.300F, 0.900F, 0.600F)
+                        .texOffs(24, 64).addBox(1.000F, 0.800F, -4.300F, 1.300F, 0.100F, 0.600F)
+                        .texOffs(24, 64).addBox(1.000F, 0.900F, -4.200F, 0.300F, 0.700F, 0.400F)
+                        .texOffs(48, 64).addBox(1.500F, 0.900F, -4.200F, 0.300F, 0.700F, 0.400F)
+                        .texOffs(24, 64).addBox(2.000F, 0.900F, -4.200F, 0.300F, 0.700F, 0.400F),
+                PartPose.ZERO);
+        return LayerDefinition.create(mesh, 128, 128);
     }
 
     public static LayerDefinition createPudu() {

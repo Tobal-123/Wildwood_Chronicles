@@ -4,6 +4,8 @@ import com.tobalstudio.wildwood.WildwoodMod;
 import com.tobalstudio.wildwood.entity.Species;
 import com.tobalstudio.wildwood.entity.SpeciesAnimal;
 import com.tobalstudio.wildwood.registry.ModEntities;
+import com.tobalstudio.wildwood.registry.ModParticles;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -83,6 +85,15 @@ public final class ClientEvents {
     private static void bird(EntityRenderersEvent.RegisterRenderers event, Species species, float size) {
         event.registerEntityRenderer(ModEntities.SPECIES.get(species).get(), context -> new SimpleRenderer<>(context,
                 new BirdModel(context.bakeLayer(layer(species.id()))), species.id(), size));
+    }
+
+    @SubscribeEvent
+    public static void registerParticles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.BUTTERFLY.get(), s -> NatureParticle.provider(s, 0.04F, 0.0F, false));
+        event.registerSpriteSet(ModParticles.BEETLE.get(), s -> NatureParticle.provider(s, 0.003F, 0.0F, false));
+        event.registerSpriteSet(ModParticles.FIREFLY.get(), s -> NatureParticle.provider(s, 0.02F, 0.0F, true));
+        event.registerSpriteSet(ModParticles.DRAGONFLY.get(), s -> NatureParticle.provider(s, 0.09F, 0.0F, false));
+        event.registerSpriteSet(ModParticles.FALLING_LEAF.get(), s -> NatureParticle.provider(s, 0.015F, 0.02F, false));
     }
 
     private ClientEvents() {}
