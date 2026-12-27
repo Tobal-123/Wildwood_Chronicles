@@ -38,6 +38,9 @@ public final class SpawnRules {
             return false;
         }
         return !needsWater || BlockPos.betweenClosedStream(pos.offset(-6, -2, -6), pos.offset(6, 0, 6))
+                // during chunk generation, never look outside the chunk being generated
+                .filter(near -> reason != MobSpawnType.CHUNK_GENERATION
+                        || (near.getX() >> 4 == pos.getX() >> 4 && near.getZ() >> 4 == pos.getZ() >> 4))
                 .anyMatch(near -> level.getFluidState(near).is(FluidTags.WATER));
     }
 
