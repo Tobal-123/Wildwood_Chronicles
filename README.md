@@ -2,25 +2,25 @@
 
 Mod para Minecraft 1.20.1 (Forge): fauna de Irlanda y Chile en bosques vivos.
 
-**Estado:** 0.1.0, etapa 1 (ciervo rojo y pudú).
+**Estado:** 0.4.0. 35 especies, 12 biomas, plantas, árboles y palafitos. Primera versión, pendiente de pruebas.
+
+**Necesita TerraBlender** para 1.20.1 (Forge) en la carpeta `mods`.
 
 ## Compilar y probar
-
-Requiere JDK 17 e internet la primera vez.
 
     Windows:      gradlew.bat runClient
     Linux/macOS:  ./gradlew runClient
 
-Para generar el .jar: `gradlew build` (queda en build/libs).
+Crea un **mundo nuevo** y usa `/locate biome wildwood:valdivian_temperate_rainforest` o `/locate structure wildwood:palafito`.
 
-Prueba en un mundo creativo:
+Lista de pruebas:
 
-    /summon wildwood:red_deer
-    /summon wildwood:pudu
+1. Cada especie con su huevo generador (pestaña de huevos).
+2. Los 12 biomas con `/locate biome`.
+3. Rendimiento con F3 en un bosque denso.
+4. Con Alex's Mobs y Wolfwalkers instalados.
 
-- El ciervo sigue el trigo y las manzanas; el pudú huye del jugador y sigue bayas dulces y manzanas.
-- Los modelos son provisionales (forma de vaca); los definitivos llegan en la etapa 2.
-- Todavía no hay aparición natural ni biomas (etapa 4), así que las reglas de lobos aún no tienen efecto.
+Densidad y regiones: `config/wildwood-common.toml`.
 
 ## Compilación automática
 
