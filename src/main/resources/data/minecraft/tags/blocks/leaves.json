@@ -1,6 +1,15 @@
 {
  "replace": false,
  "values": [
-  "wildwood:araucaria_leaves"
+  "wildwood:araucaria_leaves",
+  "wildwood:coigue_leaves",
+  "wildwood:lenga_leaves",
+  "wildwood:holly_leaves",
+  "wildwood:ulmo_leaves",
+  "wildwood:quillay_leaves",
+  "wildwood:boldo_leaves",
+  "wildwood:peumo_leaves",
+  "wildwood:tree_fern_leaves",
+  "wildwood:irish_oak_leaves"
  ]
 }

@@ -2,6 +2,16 @@
  "replace": false,
  "values": [
   "wildwood:arrayan_log",
-  "wildwood:araucaria_log"
+  "wildwood:araucaria_log",
+  "wildwood:coigue_log",
+  "wildwood:lenga_log",
+  "wildwood:holly_log",
+  "wildwood:ulmo_log",
+  "wildwood:quillay_log",
+  "wildwood:boldo_log",
+  "wildwood:peumo_log",
+  "wildwood:tree_fern_log",
+  "wildwood:irish_oak_log",
+  "wildwood:hollow_log"
  ]
 }
