@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 [[mods]]
 modId="wildwood"
-version="0.1.0"
+version="0.4.0"
 displayName="Wildwood Chronicles"
 authors="Tobal Studio"
 description="Fauna de Irlanda y Chile en bosques vivos."
@@ -23,5 +23,11 @@ side="BOTH"
 modId="wolfwalkers"
 mandatory=false
 versionRange="[1.18.0,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.wildwood]]
+modId="terrablender"
+mandatory=true
+versionRange="[3.0.0,)"
 ordering="NONE"
 side="BOTH"

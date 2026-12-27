@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  "wildwood:ancient_irish_woodland",
+  "wildwood:irish_temperate_rainforest",
+  "wildwood:emerald_peatlands",
+  "wildwood:wild_coastal_heath",
+  "wildwood:misty_highlands",
+  "wildwood:valdivian_temperate_rainforest",
+  "wildwood:araucaria_highlands",
+  "wildwood:magellanic_forest",
+  "wildwood:patagonian_steppe",
+  "wildwood:mediterranean_woodland",
+  "wildwood:andean_altiplano",
+  "wildwood:pacific_rocky_coast"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:rabbit",
+  "minecraft:chicken",
+  "wildwood:degu",
+  "wildwood:monito_del_monte",
+  "wildwood:red_squirrel"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "feature": "wildwood:notro_shrub",
+ "placement": [
+  {
+   "type": "minecraft:count",
+   "count": 1
+  },
+  {
+   "type": "wildwood:density"
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}
