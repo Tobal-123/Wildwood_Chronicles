@@ -1,3 +1,4 @@
+
 name: Build mod
 
 on:
@@ -21,19 +22,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.1.1
-          cache-disabled: true
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v4
 
-      - name: Verify Java and Gradle
+      - name: Verify Java and Gradle Wrapper
         run: |
           java -version
-          gradle --version
+          chmod +x ./gradlew
+          ./gradlew --version
 
       - name: Build mod
-        run: gradle clean build --no-daemon --stacktrace
+        run: ./gradlew clean build --no-daemon --stacktrace
 
       - name: Inspect generated JAR
         run: |
@@ -51,6 +50,6 @@ jobs:
       - name: Upload mod artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wolfwalkers-Forge-1.20.1
+          name: Wildwood-Chronicles-Forge-1.20.1
           path: build/libs/*.jar
           if-no-files-found: error
