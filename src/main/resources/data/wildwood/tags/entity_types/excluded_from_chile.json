@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:wolf",
+      "required": false
+    },
+    {
+      "id": "wolfwalkers:wild_wolf",
+      "required": false
+    },
+    {
+      "id": "wolfwalkers:spirit_wolf",
+      "required": false
+    },
+    {
+      "id": "wolfwalkers:wolf_hunter",
+      "required": false
+    }
+  ]
+}

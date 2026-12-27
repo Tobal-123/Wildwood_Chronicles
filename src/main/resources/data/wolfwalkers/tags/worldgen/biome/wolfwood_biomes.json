@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wildwood:ancient_irish_woodland",
+      "required": false
+    },
+    {
+      "id": "wildwood:irish_temperate_rainforest",
+      "required": false
+    },
+    {
+      "id": "wildwood:emerald_peatlands",
+      "required": false
+    },
+    {
+      "id": "wildwood:wild_coastal_heath",
+      "required": false
+    },
+    {
+      "id": "wildwood:misty_highlands",
+      "required": false
+    }
+  ]
+}
