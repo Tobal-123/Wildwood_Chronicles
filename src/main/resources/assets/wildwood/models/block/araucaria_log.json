@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "wildwood:block/araucaria_log_top",
+  "side": "wildwood:block/araucaria_log"
+ }
+}

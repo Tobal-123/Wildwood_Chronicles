@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "wildwood:block/arrayan_log_top",
+  "side": "wildwood:block/arrayan_log"
+ }
+}
