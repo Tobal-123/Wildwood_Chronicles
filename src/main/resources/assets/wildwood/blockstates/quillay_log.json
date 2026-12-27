@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "wildwood:block/quillay_log"
+  },
+  "axis=z": {
+   "model": "wildwood:block/quillay_log",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "wildwood:block/quillay_log",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

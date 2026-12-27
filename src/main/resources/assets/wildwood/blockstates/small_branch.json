@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "wildwood:block/small_branch"
+  },
+  "facing=east": {
+   "model": "wildwood:block/small_branch",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "wildwood:block/small_branch",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "wildwood:block/small_branch",
+   "y": 270
+  }
+ }
+}

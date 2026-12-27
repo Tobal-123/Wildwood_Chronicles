@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "wildwood:block/hollow_log"
+  },
+  "axis=y": {
+   "model": "wildwood:block/hollow_log"
+  },
+  "axis=z": {
+   "model": "wildwood:block/hollow_log"
+  }
+ }
+}

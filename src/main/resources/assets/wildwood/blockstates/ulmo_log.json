@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "wildwood:block/ulmo_log"
+  },
+  "axis=z": {
+   "model": "wildwood:block/ulmo_log",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "wildwood:block/ulmo_log",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

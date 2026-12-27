@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "wildwood:block/shelf_fungus"
+  },
+  "facing=east": {
+   "model": "wildwood:block/shelf_fungus",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "wildwood:block/shelf_fungus",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "wildwood:block/shelf_fungus",
+   "y": 270
+  }
+ }
+}

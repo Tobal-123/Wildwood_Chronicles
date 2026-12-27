@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "wildwood:block/trunk_moss"
+  },
+  "facing=east": {
+   "model": "wildwood:block/trunk_moss",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "wildwood:block/trunk_moss",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "wildwood:block/trunk_moss",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "wildwood:block/peumo_log"
+  },
+  "axis=z": {
+   "model": "wildwood:block/peumo_log",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "wildwood:block/peumo_log",
+   "x": 90,
+   "y": 90
+  }
+ }
+}
