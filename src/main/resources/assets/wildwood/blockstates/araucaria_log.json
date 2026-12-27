@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "wildwood:block/araucaria_log"
+  },
+  "axis=z": {
+   "model": "wildwood:block/araucaria_log",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "wildwood:block/araucaria_log",
+   "x": 90,
+   "y": 90
+  }
+ }
+}
