@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "wildwood:block/ulmo_log_top",
+  "side": "wildwood:block/ulmo_log"
+ }
+}

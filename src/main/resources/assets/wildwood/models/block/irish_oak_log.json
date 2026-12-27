@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "wildwood:block/irish_oak_log_top",
+  "side": "wildwood:block/irish_oak_log"
+ }
+}
