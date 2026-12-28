@@ -1,0 +1,15 @@
+{
+ "replace": false,
+ "values": [
+  "wildwood:greek_column",
+  "wildwood:greek_doric_capital",
+  "wildwood:greek_ionic_capital",
+  "wildwood:greek_corinthian_capital",
+  "wildwood:greek_mosaic",
+  "wildwood:greek_roof_tiles",
+  "wildwood:greek_roof_tile_stairs",
+  "wildwood:amphora",
+  "wildwood:egyptian_column",
+  "wildwood:egyptian_lotus_capital"
+ ]
+}
