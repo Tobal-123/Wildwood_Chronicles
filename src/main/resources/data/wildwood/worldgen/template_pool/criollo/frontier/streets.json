@@ -1,0 +1,14 @@
+{
+ "fallback": "wildwood:criollo/frontier/houses",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/frontier/street",
+    "processors": "minecraft:empty",
+    "projection": "terrain_matching"
+   }
+  }
+ ]
+}

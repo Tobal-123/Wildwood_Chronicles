@@ -1,0 +1,30 @@
+{
+ "structures": [
+  {
+   "structure": "wildwood:criollo_central",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:criollo_frontier",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:criollo_north",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:criollo_south",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 30,
+  "separation": 10,
+  "salt": 16501650,
+  "exclusion_zone": {
+   "other_set": "minecraft:villages",
+   "chunk_count": 8
+  }
+ }
+}
