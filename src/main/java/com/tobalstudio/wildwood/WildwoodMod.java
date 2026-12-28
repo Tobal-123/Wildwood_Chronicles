@@ -4,6 +4,7 @@ import com.tobalstudio.wildwood.registry.ModBlocks;
 import com.tobalstudio.wildwood.registry.ModEntities;
 import com.tobalstudio.wildwood.registry.ModParticles;
 import com.tobalstudio.wildwood.registry.ModSounds;
+import com.tobalstudio.wildwood.world.AraucariaFeature;
 import com.tobalstudio.wildwood.world.DeadwoodFeature;
 import com.tobalstudio.wildwood.world.DensityFilter;
 import com.tobalstudio.wildwood.world.RefugeFeature;
@@ -25,12 +26,14 @@ public class WildwoodMod {
 
     public WildwoodMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        com.tobalstudio.wildwood.myth.MythContent.register(bus);
         ModEntities.ENTITIES.register(bus);
         ModItems.ITEMS.register(bus);
         ModBlocks.BLOCKS.register(bus);
         ModSounds.SOUNDS.register(bus);
         RefugeFeature.init();
         TrunkGrowthFeature.init();
+        AraucariaFeature.init();
         DeadwoodFeature.FEATURES.register(bus);
         ModParticles.PARTICLES.register(bus);
         DensityFilter.TYPES.register(bus);
