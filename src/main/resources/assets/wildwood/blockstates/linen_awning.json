@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "wildwood:block/linen_awning"
+  },
+  "type=top": {
+   "model": "wildwood:block/linen_awning_top"
+  },
+  "type=double": {
+   "model": "wildwood:block/linen_awning_double"
+  }
+ }
+}
