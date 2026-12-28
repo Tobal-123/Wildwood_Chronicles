@@ -63,6 +63,87 @@
     "processors": "minecraft:empty",
     "projection": "rigid"
    }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_barrel",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_lectern",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_brewing_stand",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_cartography_table",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_grindstone",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_blast_furnace",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_stonecutter",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_fletching_table",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/north/job_cauldron",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
   }
  ]
 }

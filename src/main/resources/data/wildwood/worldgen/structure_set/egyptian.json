@@ -1,13 +1,25 @@
 {
  "structures": [
   {
-   "structure": "wildwood:egyptian",
+   "structure": "wildwood:egyptian_lower",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:egyptian_upper",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:egyptian_desert",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:egyptian_urban",
    "weight": 1
   }
  ],
  "placement": {
   "type": "minecraft:random_spread",
-  "spacing": 40,
+  "spacing": 36,
   "separation": 12,
   "salt": 31415926,
   "exclusion_zone": {

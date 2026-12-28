@@ -1,0 +1,14 @@
+{
+ "fallback": "wildwood:egyptian/urban/houses",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:egyptian/urban/street",
+    "processors": "minecraft:empty",
+    "projection": "terrain_matching"
+   }
+  }
+ ]
+}

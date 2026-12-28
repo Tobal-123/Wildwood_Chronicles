@@ -1,0 +1,14 @@
+{
+ "fallback": "wildwood:greek/attica/houses",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:greek/attica/street",
+    "processors": "minecraft:empty",
+    "projection": "terrain_matching"
+   }
+  }
+ ]
+}

@@ -1,13 +1,25 @@
 {
  "structures": [
   {
-   "structure": "wildwood:greek",
+   "structure": "wildwood:greek_attica",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:greek_laconia",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:greek_ionia",
+   "weight": 1
+  },
+  {
+   "structure": "wildwood:greek_macedonia",
    "weight": 1
   }
  ],
  "placement": {
   "type": "minecraft:random_spread",
-  "spacing": 40,
+  "spacing": 36,
   "separation": 12,
   "salt": 27182818,
   "exclusion_zone": {

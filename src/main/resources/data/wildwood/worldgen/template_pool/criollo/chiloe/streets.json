@@ -1,0 +1,14 @@
+{
+ "fallback": "wildwood:criollo/chiloe/houses",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "wildwood:criollo/chiloe/street",
+    "processors": "minecraft:empty",
+    "projection": "terrain_matching"
+   }
+  }
+ ]
+}
