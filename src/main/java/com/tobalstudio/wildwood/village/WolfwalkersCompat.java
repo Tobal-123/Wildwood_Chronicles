@@ -25,7 +25,8 @@ public final class WolfwalkersCompat {
 
     private static boolean applies(Object entity) {
         return entity instanceof Villager villager && !villager.level().isClientSide
-                && villager.getTags().contains(CriolloEvents.TAG) && ModList.get().isLoaded("wolfwalkers");
+                && (villager instanceof com.tobalstudio.wildwood.culture.CultureVillager
+                || villager.getTags().contains(CriolloEvents.TAG)) && ModList.get().isLoaded("wolfwalkers");
     }
 
     /** Neutral, never a preacher and "has just spoken": no comments, accusations or fleeing from Wolfwalkers code. */

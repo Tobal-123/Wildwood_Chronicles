@@ -27,6 +27,7 @@ public class WildwoodMod {
     public WildwoodMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         com.tobalstudio.wildwood.myth.MythContent.register(bus);
+        com.tobalstudio.wildwood.culture.MythCultures.register(bus);
         ModEntities.ENTITIES.register(bus);
         ModItems.ITEMS.register(bus);
         ModBlocks.BLOCKS.register(bus);
