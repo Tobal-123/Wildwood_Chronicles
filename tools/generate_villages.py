@@ -29,12 +29,13 @@ CRIOLLO = {  # nombres neutros: ninguna ciudad real aparece en el juego
     "frontier": P("mud_bricks", "cobblestone", "spruce_log", "spruce_planks", "brick", "bricks", crop="wheat"),
     "north": P("cut_sandstone", "stone", "stripped_acacia_log", "smooth_stone", "brick", "bricks", "acacia", crop="carrots"),
     "south": P("spruce_planks", "cobblestone", "spruce_log", "spruce_planks", "dark_oak", "dark_oak_planks"),
+    "chiloe": P("stripped_spruce_wood", "cobblestone", "spruce_log", "spruce_planks", "spruce", "spruce_planks"),
 }
 
 def villager(p, x, y, z, criollo):
     data = {"id": "minecraft:villager"}
     if criollo:
-        data["Tags"] = ["wildwood_criollo"]
+        data = {"id": "wildwood:culture_villager", "Region": REGION[0], "Tags": ["wildwood_criollo"]}
     p.entities.append((x + 0.5, y, z + 0.5, data))
 
 def mob(p, x, y, z, kind):
@@ -234,9 +235,12 @@ def pool(name, entries, projection="rigid", fallback="minecraft:empty"):
                                   "processors": "minecraft:empty", "projection": projection}} for loc, w in entries]})
 
 STREETS = [""]
+REGION = ["criollo_central"]
 
 def build(prefix, s, criollo, fort, biomes, structure_path):
     STREETS[0] = f"wildwood:{prefix}/streets"
+    if criollo:
+        REGION[0] = "criollo_" + prefix.split("/")[1]
     animals = ["sheep", "sheep", "cow"] if not criollo else ["horse", "cow", "chicken"]
     pieces = {
         "house": (house(s, criollo, job="composter"), 6),
@@ -249,6 +253,10 @@ def build(prefix, s, criollo, fort, biomes, structure_path):
     }
     if fort:
         pieces["tower"] = (tower(s), 2)
+    for job in ("barrel", "lectern", "brewing_stand", "cartography_table", "grindstone", "blast_furnace",
+                "stonecutter", "fletching_table", "cauldron"):
+        if criollo:
+            pieces["job_" + job] = (house(s, criollo, job=job, loot=False), 1)
     pieces["plaza"] = (plaza(s, criollo, fort), 0)
     pieces["street"] = (street(s, f"wildwood:{prefix}/streets", f"wildwood:{prefix}/houses"), 0)
     os.makedirs(f"{OWN}/structures/{prefix}", exist_ok=True)
@@ -271,6 +279,7 @@ CRIOLLO_BIOMES = {
     "frontier": ["wildwood:patagonian_steppe", "minecraft:sunflower_plains"],
     "north": ["wildwood:andean_altiplano", "minecraft:savanna_plateau"],
     "south": ["wildwood:valdivian_temperate_rainforest", "wildwood:magellanic_forest"],
+    "chiloe": ["minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga"],
 }
 for name, s in CRIOLLO.items():
     dump(f"{OWN}/tags/worldgen/biome/has_structure/criollo_{name}.json", {"replace": False, "values": [

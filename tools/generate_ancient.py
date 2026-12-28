@@ -3,20 +3,38 @@ import random
 from generate_villages import *   # reutiliza Piece, pool y dump
 from structlib import item
 
-GREEK = dict(wall="smooth_quartz", base="stone_bricks", floor="polished_andesite", trim="cut_copper", path="gravel",
-             ground="grass_block", accent="blue_glazed_terracotta", type="wildwood:greek", stair="brick_stairs", col="quartz_pillar")
-EGYPT = dict(wall="smooth_sandstone", base="cut_sandstone", floor="sandstone", trim="chiseled_sandstone", path="cut_sandstone",
-             ground="sand", accent="orange_terracotta", type="wildwood:egyptian", stair="sandstone_stairs", col="cut_sandstone")
+BASE_GREEK = dict(wall="smooth_quartz", base="stone_bricks", floor="polished_andesite", path="gravel",
+    ground="grass_block", accent="wildwood:greek_meander", band="wildwood:greek_wave", stair="wildwood:greek_roof_tile_stairs",
+    col="wildwood:greek_column", trim="wildwood:greek_meander")
+BASE_EGYPT = dict(wall="smooth_sandstone", base="cut_sandstone", floor="sandstone", path="cut_sandstone", ground="sand",
+    accent="wildwood:egyptian_hieroglyph", band="wildwood:egyptian_lotus", stair="sandstone_stairs",
+    col="wildwood:egyptian_column", trim="wildwood:egyptian_geometric")
+GREEKS = {
+    "attica": (dict(BASE_GREEK), ["minecraft:plains"]),
+    "laconia": (dict(BASE_GREEK, wall="stone_bricks", base="cobblestone"), ["minecraft:savanna"]),
+    "ionia": (dict(BASE_GREEK, wall="white_concrete", floor="smooth_stone"), ["minecraft:flower_forest"]),
+    "macedonia": (dict(BASE_GREEK, wall="stone", base="mossy_stone_bricks", floor="spruce_planks"), ["minecraft:meadow"]),
+}
+EGYPTS = {
+    "lower": (dict(BASE_EGYPT, ground="grass_block", wall="mud_bricks"), ["minecraft:swamp"]),
+    "upper": (dict(BASE_EGYPT), ["minecraft:desert"]),
+    "desert": (dict(BASE_EGYPT, wall="sandstone", base="smooth_sandstone"), ["minecraft:desert"]),
+    "urban": (dict(BASE_EGYPT, wall="smooth_quartz", floor="smooth_sandstone"), ["minecraft:desert"]),
+}
+JOBS = ("composter", "barrel", "smithing_table", "blast_furnace", "grindstone", "lectern", "brewing_stand",
+        "cartography_table", "loom", "stonecutter", "cauldron", "fletching_table")
 
 def person(p, x, y, z, s):
-    p.entities.append((x + .5, y, z + .5, {"id": "minecraft:villager",
-        "VillagerData": {"type": s["type"], "profession": "minecraft:none", "level": 1}}))
+    p.entities.append((x + .5, y, z + .5, {"id": "wildwood:culture_villager", "Region": s["region"]}))
+
+def frieze(p, x1, y, z1, x2, z2, block):
+    p.ring(x1, y, z1, x2, z2, block)
 
 def column(p, x, z, h, s, order="doric"):
     p.set(x, 1, z, s["trim"])
     p.fill(x, 2, z, x, h - 1, z, s["col"])
-    cap = {"doric": "smooth_stone_slab[type=top]" , "ionic": "chiseled_quartz_block",
-           "corinthian": "flowering_azalea_leaves[persistent=true]", "papyrus": "green_terracotta"}[order]
+    cap = {"doric": "wildwood:greek_doric_capital", "ionic": "wildwood:greek_ionic_capital",
+           "corinthian": "wildwood:greek_corinthian_capital", "papyrus": "wildwood:egyptian_lotus_capital"}[order]
     p.set(x, h, z, cap)
 
 def dwelling(s, egypt, job):
@@ -26,6 +44,9 @@ def dwelling(s, egypt, job):
     p.fill(2, 1, 3, 8, 4, 8, "air")
     p.fill(1, 1, 2, 9, 1, 9, s["base"]); p.fill(2, 1, 3, 8, 1, 8, "air")
     p.fill(1, 5, 2, 9, 5, 9, s["base"])
+    frieze(p, 1, 4, 2, 9, 9, s["band"])
+    if not egypt:
+        p.fill(1, 5, 2, 9, 5, 9, "wildwood:greek_roof_tiles")
     p.fill(4, 5, 4, 6, 5, 6, "air")                       # patio abierto
     p.fill(5, 0, 5, 5, 0, 5, "water")
     p.fill(5, 1, 2, 5, 2, 2, "air")
@@ -35,7 +56,8 @@ def dwelling(s, egypt, job):
         column(p, x, z, 4, s, "papyrus" if egypt else "ionic")
     p.set(2, 1, 8, "red_bed[facing=east,part=foot]"); p.set(3, 1, 8, "red_bed[facing=east,part=head]")
     p.set(8, 1, 8, job)
-    p.set(8, 1, 3, "decorated_pot"); p.set(2, 1, 3, "decorated_pot")
+    pot = "wildwood:reed_basket" if egypt else "wildwood:amphora"
+    p.set(8, 1, 3, pot); p.set(2, 1, 3, "wildwood:amphora")
     p.set(2, 1, 6, "lantern")
     p.set(7, 1, 8, "chest[facing=north]", nbt={"LootTable": "minecraft:chests/village/village_desert_house"})
     if egypt:
@@ -57,10 +79,14 @@ def temple(s, egypt):
     for x in (4, 8):
         column(p, x, 4, 7, s, "papyrus" if egypt else "corinthian")
     p.fill(4, 2, 9, 8, 6, 14, s["wall"]); p.fill(5, 2, 10, 7, 6, 13, "air"); p.fill(6, 2, 9, 6, 3, 9, "air")
-    p.fill(1, 8, 3, 11, 8, 15, s["trim"] if egypt else s["wall"])
+    p.fill(1, 8, 3, 11, 8, 15, s["wall"])
+    frieze(p, 1, 8, 3, 11, 15, s["trim"])
+    frieze(p, 4, 6, 9, 8, 14, s["accent"])
     if not egypt:                                          # fronton escalonado
         for i in range(1, 4):
-            p.fill(1 + i * 2 - 1, 8 + i, 3, 11 - i * 2 + 1, 8 + i, 15, s["wall"])
+            p.fill(2 * i, 8 + i, 3, 12 - 2 * i, 8 + i, 15, "wildwood:greek_roof_tiles")
+            p.fill(2 * i, 8 + i, 3, 2 * i, 8 + i, 15, s["stair"] + "[facing=east]")
+            p.fill(12 - 2 * i, 8 + i, 3, 12 - 2 * i, 8 + i, 15, s["stair"] + "[facing=west]")
     p.set(6, 2, 13, "gold_block"); p.set(6, 3, 13, "chiseled_sandstone" if egypt else "chiseled_quartz_block")
     p.set(5, 2, 13, "lantern"); p.set(7, 2, 13, "lantern")
     p.set(5, 2, 10, "lectern[facing=south]")
@@ -73,7 +99,7 @@ def monument(s, egypt):
     p.fill(2, 1, 3, 6, 1, 7, s["base"])
     if egypt:   # obelisco
         p.fill(3, 2, 4, 5, 3, 6, s["trim"])
-        p.fill(4, 4, 5, 4, 11, 5, s["col"]); p.set(4, 7, 5, s["trim"]); p.set(4, 12, 5, "gold_block")
+        p.fill(4, 4, 5, 4, 11, 5, "cut_sandstone"); p.set(4, 7, 5, s["trim"]); p.set(4, 12, 5, "gold_block")
     else:       # estatua
         p.fill(3, 2, 4, 5, 2, 6, s["trim"])
         p.fill(4, 3, 5, 4, 4, 5, "diorite_wall"); p.fill(4, 5, 5, 4, 6, 5, "polished_diorite")
@@ -84,12 +110,22 @@ def monument(s, egypt):
 def market(s, egypt):
     p = base(11, 7, 9, s["ground"])
     p.fill(1, 0, 1, 9, 0, 7, s["path"])
-    for i, color in enumerate(("red", "blue", "yellow") if egypt else ("white", "blue", "white")):
-        x = 1 + i * 3
-        for xx in (x, x + 2):
-            p.fill(xx, 1, 6, xx, 3, 6, "oak_fence")
-        p.fill(x, 4, 4, x + 2, 4, 6, color + "_wool")
-        p.set(x + 1, 1, 5, "barrel[facing=up]"); p.set(x, 1, 5, "decorated_pot")
+    if egypt:   # puestos de arenisca con toldo plano de lino, esteras, cestas y vasijas
+        for x in (1, 6):
+            for xx, zz in ((x, 3), (x + 3, 3), (x, 6), (x + 3, 6)):
+                p.fill(xx, 1, zz, xx, 2, zz, "wildwood:egyptian_column")
+                p.set(xx, 3, zz, "wildwood:egyptian_lotus_capital")
+            p.fill(x, 4, 3, x + 3, 4, 6, "wildwood:linen_awning[type=bottom]")
+            p.fill(x + 1, 1, 4, x + 2, 1, 5, "wildwood:palm_mat")
+            p.set(x + 1, 1, 6, "wildwood:reed_basket"); p.set(x + 2, 1, 6, "wildwood:amphora")
+    else:       # stoa: galeria de columnas con tejado de tejas
+        for x in (1, 3, 7, 9):
+            for z in (3, 6):
+                p.fill(x, 1, z, x, 2, z, s["col"]); p.set(x, 3, z, "wildwood:greek_doric_capital")
+        p.fill(1, 4, 3, 9, 4, 6, "wildwood:greek_roof_tiles")
+        for x in (2, 4, 6, 8):
+            p.set(x, 1, 6, "wildwood:amphora")
+        p.set(3, 1, 5, "barrel[facing=up]"); p.set(7, 1, 5, "barrel[facing=up]")
     person(p, 2, 1, 7, s); person(p, 8, 1, 7, s)
     door_link(p, 5, s)
     return p
@@ -99,31 +135,57 @@ def agora(s, egypt, streets):
     p.fill(1, 0, 1, 15, 0, 15, s["path"])
     for x in range(4, 13):                                 # mosaico
         for z in range(4, 13):
-            if (x + z) % 2: p.set(x, 0, z, s["accent"])
-    p.ring(6, 1, 6, 10, 10, s["base"])
-    p.fill(7, 1, 7, 9, 1, 9, "water"); p.fill(8, 1, 8, 8, 2, 8, s["col"]); p.set(8, 3, 8, "water")
+            if (x + z) % 2: p.set(x, 0, z, s["band"] if egypt else "wildwood:greek_mosaic")
+    p.ring(3, 0, 3, 13, 13, s["band"])
+    p.ring(6, 1, 6, 10, 10, s["trim"])
+    p.fill(7, 1, 7, 9, 1, 9, "water"); p.fill(8, 1, 8, 8, 2, 8, s["base"]); p.set(8, 3, 8, "water")
     for x, z in ((2, 2), (14, 2), (2, 14), (14, 14)):
         column(p, x, z, 4, s, "papyrus" if egypt else "doric"); p.set(x, 5, z, "lantern")
-    p.set(12, 1, 4, "bell[attachment=floor,facing=north]")
+    p.set(12, 1, 4, s["accent"]); p.set(12, 2, 4, "bell[attachment=floor,facing=north]")
     for x, z, o in ((8, 0, "north_up"), (8, 16, "south_up"), (0, 8, "west_up"), (16, 8, "east_up")):
         p.jigsaw(x, 0, z, o, "wildwood:plaza", "wildwood:street", streets, "minecraft:" + s["path"])
     p.entities.append((4.5, 1, 4.5, {"id": "minecraft:iron_golem"}))
     person(p, 4, 1, 11, s)
     return p
 
-def town(prefix, s, egypt, biomes, salt):
+def store(s, egypt):
+    p = dwelling(s, egypt, "barrel")
+    for x, z in ((2, 4), (2, 5), (8, 5), (8, 6)):
+        p.set(x, 1, z, "barrel[facing=up]"); p.set(x, 2, z, "decorated_pot")
+    return p
+
+def town(culture, region, s, egypt):
+    s = dict(s, region=f"{culture}_{region}")
+    prefix = f"{culture}/{region}"
     streets, houses = f"wildwood:{prefix}/streets", f"wildwood:{prefix}/houses"
-    pieces = {"house": (dwelling(s, egypt, "composter"), 6), "potter": (dwelling(s, egypt, "loom"), 3),
-              "smith": (dwelling(s, egypt, "smithing_table"), 2), "market": (market(s, egypt), 3),
-              "monument": (monument(s, egypt), 2), "temple": (temple(s, egypt), 1),
-              "plaza": (agora(s, egypt, streets), 0), "street": (street(s, streets, houses), 0)}
+    pieces = {"house_" + job: (dwelling(s, egypt, job), 3 if job == "composter" else 1) for job in JOBS}
+    pieces.update({"store": (store(s, egypt), 2), "market": (market(s, egypt), 3),
+                   "monument": (monument(s, egypt), 2), "temple": (temple(s, egypt), 1),
+                   "plaza": (agora(s, egypt, streets), 0), "street": (street(s, streets, houses), 0)})
     os.makedirs(f"{OWN}/structures/{prefix}", exist_ok=True)
     for n, (piece, _) in pieces.items():
         piece.save(f"{OWN}/structures/{prefix}/{n}.nbt")
     pool(f"{prefix}/plaza", [(f"{prefix}/plaza", 1)])
     pool(f"{prefix}/houses", [(f"{prefix}/{n}", w) for n, (_, w) in pieces.items() if w])
     pool(f"{prefix}/streets", [(f"{prefix}/street", 1)], "terrain_matching", houses)
-    structure(prefix, biomes, f"wildwood:{prefix}/plaza", 4, 0, "beard_thin", salt, 40)
+
+def civilization(culture, variants, egypt, salt):
+    names = []
+    for region, (s, biomes) in variants.items():
+        town(culture, region, s, egypt)
+        name = f"{culture}_{region}"
+        names.append("wildwood:" + name)
+        dump(f"{OWN}/worldgen/structure/{name}.json", {"type": "minecraft:jigsaw",
+            "biomes": f"#wildwood:has_structure/{name}", "step": "surface_structures", "spawn_overrides": {},
+            "terrain_adaptation": "beard_thin", "start_pool": f"wildwood:{culture}/{region}/plaza", "size": 4,
+            "start_height": {"absolute": 0}, "project_start_to_heightmap": "WORLD_SURFACE_WG",
+            "max_distance_from_center": 80, "use_expansion_hack": False})
+        dump(f"{OWN}/tags/worldgen/biome/has_structure/{name}.json", {"values": biomes})
+    dump(f"{OWN}/worldgen/structure_set/{culture}.json", {
+        "structures": [{"structure": n, "weight": 1} for n in names],
+        "placement": {"type": "minecraft:random_spread", "spacing": 36, "separation": 12, "salt": salt,
+                      "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 8}}})
+    dump(f"{OWN}/tags/worldgen/structure/{culture}.json", {"values": names})
 
 def structure(name, biomes, start, size, height, adapt, salt, spacing):
     dump(f"{OWN}/worldgen/structure/{name}.json", {"type": "minecraft:jigsaw", "biomes": f"#wildwood:has_structure/{name}",
@@ -202,8 +264,8 @@ def labyrinth(seed):
         p.fill(x, 15, z, x, 14 + h, z, "quartz_pillar")
     return p
 
-town("greek", GREEK, False, ["minecraft:plains", "minecraft:meadow", "minecraft:flower_forest"], 27182818)
-town("egyptian", EGYPT, True, ["minecraft:desert"], 31415926)
+civilization("greek", GREEKS, False, 27182818)
+civilization("egyptian", EGYPTS, True, 31415926)
 os.makedirs(f"{OWN}/structures/labyrinth", exist_ok=True)
 for i in range(4):
     labyrinth(100 + i).save(f"{OWN}/structures/labyrinth/{i}.nbt")
