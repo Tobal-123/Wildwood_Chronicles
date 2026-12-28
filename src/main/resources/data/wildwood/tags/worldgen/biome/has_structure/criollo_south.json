@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wildwood:valdivian_temperate_rainforest",
+   "required": false
+  },
+  {
+   "id": "wildwood:magellanic_forest",
+   "required": false
+  }
+ ]
+}

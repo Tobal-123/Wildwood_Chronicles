@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "wildwood:pacific_rocky_coast"
+  "wildwood:pacific_rocky_coast",
+  "minecraft:river",
+  "minecraft:beach"
  ]
 }

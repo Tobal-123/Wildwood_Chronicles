@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:is_forest",
+  "#minecraft:is_taiga",
+  "wildwood:ancient_irish_woodland",
+  "wildwood:irish_temperate_rainforest",
+  "wildwood:valdivian_temperate_rainforest",
+  "wildwood:magellanic_forest",
+  "wildwood:mediterranean_woodland",
+  "wildwood:araucaria_highlands"
+ ]
+}
