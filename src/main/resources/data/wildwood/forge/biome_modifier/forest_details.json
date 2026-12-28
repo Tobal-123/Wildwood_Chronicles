@@ -1,0 +1,13 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#wildwood:forests",
+ "features": [
+  "wildwood:trunk_growth",
+  "wildwood:deadwood",
+  "wildwood:burrow",
+  "wildwood:cavity",
+  "wildwood:rock_shelter",
+  "wildwood:web"
+ ],
+ "step": "vegetal_decoration"
+}
