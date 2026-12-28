@@ -126,5 +126,20 @@
  "block.wildwood.spider_web": "Telaraña",
  "block.wildwood.trunk_moss": "Musgo de tronco",
  "block.wildwood.shelf_fungus": "Hongo de repisa",
- "block.wildwood.small_branch": "Ramita"
+ "block.wildwood.small_branch": "Ramita",
+ "criollo.wildwood.fear.0": "¡Jesús, María! Ese animal miraba como cristiano.",
+ "criollo.wildwood.fear.1": "No salgan esta noche. Algo anda suelto en el monte.",
+ "criollo.wildwood.fear.2": "Mi abuela decía que las brujas toman forma de bestia…",
+ "criollo.wildwood.fear.3": "Persígnese y no lo mire a los ojos.",
+ "criollo.wildwood.curious.0": "¿Vio eso? No se porta como ningún lobo.",
+ "criollo.wildwood.curious.1": "Quizá sea un ánima del bosque buscando el camino.",
+ "criollo.wildwood.curious.2": "Los antiguos cuentan de guardianes del monte. ¿Será uno?",
+ "criollo.wildwood.curious.3": "Nunca había visto bestia tan tranquila.",
+ "criollo.wildwood.rumor.0": "Dicen que anoche una sombra cruzó los corrales sin tocar las gallinas.",
+ "criollo.wildwood.rumor.1": "Mi compadre jura que oyó a un perro suspirar como persona.",
+ "criollo.wildwood.rumor.2": "Será cosa de brujos, o de mirar mucho rato la niebla.",
+ "criollo.wildwood.rumor.3": "Unos dicen espíritu, otros que es puro cuento de arriero.",
+ "entity.wildwood.minotaur": "Minotauro",
+ "item.wildwood.minotaur_spawn_egg": "Huevo de Minotauro",
+ "subtitles.wildwood.minotaur": "El Minotauro brama"
 }

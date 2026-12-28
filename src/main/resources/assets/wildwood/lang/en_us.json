@@ -126,5 +126,20 @@
  "block.wildwood.spider_web": "Spider Web",
  "block.wildwood.trunk_moss": "Trunk Moss",
  "block.wildwood.shelf_fungus": "Shelf Fungus",
- "block.wildwood.small_branch": "Small Branch"
+ "block.wildwood.small_branch": "Small Branch",
+ "criollo.wildwood.fear.0": "Lord have mercy! That beast looked at me like a person.",
+ "criollo.wildwood.fear.1": "Stay in tonight. Something is loose in the hills.",
+ "criollo.wildwood.fear.2": "My grandmother said witches take the shape of beasts…",
+ "criollo.wildwood.fear.3": "Cross yourself and do not meet its eyes.",
+ "criollo.wildwood.curious.0": "Did you see that? No wolf behaves like that.",
+ "criollo.wildwood.curious.1": "Perhaps a forest soul looking for its way.",
+ "criollo.wildwood.curious.2": "The old tales speak of guardians of the woods. Could it be?",
+ "criollo.wildwood.curious.3": "I never saw so calm a beast.",
+ "criollo.wildwood.rumor.0": "They say a shadow crossed the corrals and left the hens alone.",
+ "criollo.wildwood.rumor.1": "My neighbour swears he heard a dog sigh like a man.",
+ "criollo.wildwood.rumor.2": "Witchcraft, or too long staring into the fog.",
+ "criollo.wildwood.rumor.3": "Some say a spirit, others just a muleteer's tale.",
+ "entity.wildwood.minotaur": "Minotaur",
+ "item.wildwood.minotaur_spawn_egg": "Minotaur Spawn Egg",
+ "subtitles.wildwood.minotaur": "Minotaur bellows"
 }
