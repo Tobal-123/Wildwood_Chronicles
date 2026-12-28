@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "wildwood:block/linen_awning",
+  "particle": "wildwood:block/linen_awning"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "wildwood:block/greek_roof_tiles",
+  "top": "wildwood:block/greek_roof_tiles",
+  "side": "wildwood:block/greek_roof_tiles"
+ }
+}

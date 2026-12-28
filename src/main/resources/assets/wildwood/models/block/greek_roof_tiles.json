@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "wildwood:block/greek_roof_tiles",
+  "particle": "wildwood:block/greek_roof_tiles"
+ }
+}
