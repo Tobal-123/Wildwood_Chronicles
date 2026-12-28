@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#wildwood:spawns_manticore",
+ "spawners": {
+  "type": "wildwood:manticore",
+  "weight": 4,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}
