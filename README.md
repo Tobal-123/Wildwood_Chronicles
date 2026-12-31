@@ -29,3 +29,18 @@ Cada subida a GitHub compila el mod (pestaña **Actions**). Si sale bien, el .ja
 ## Créditos
 
 Tobal Studio. Todos los derechos reservados.
+
+## Grecia y Egipto antiguos
+
+Cuatro regiones por civilización, cada una como ciudad y como aldea, más yacimientos especiales y ruinas.
+
+| | Grecia | Egipto |
+|---|---|---|
+| Ciudades | `greek_attica`, `greek_ionia`, `greek_laconia`, `greek_macedonia` | `egyptian_lower`, `egyptian_upper`, `egyptian_desert`, `egyptian_urban` |
+| Aldeas | las mismas con `_village` | las mismas con `_village` |
+| Especiales | `greek_acropolis`, `greek_port` | `egyptian_necropolis`, `egyptian_fortress`, `egyptian_oasis`, `egyptian_landing` |
+| Ruinas | `greek_ruins` | `egyptian_ruins` |
+
+Probar con `/locate structure wildwood:<nombre>`. Regenerar con `python3 tools/generate_greece.py`, `generate_egypt.py` y `generate_murals.py`.
+
+Por probar en el juego: orientación y desnivel de puertos, embarcaderos y acrópolis; profesiones de los aldeanos al cargar.
