@@ -20,9 +20,9 @@ public class CultureModel<T extends LivingEntity> extends HumanoidModel<T> {
         MeshDefinition mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F);
         PartDefinition head = mesh.getRoot().getChild("head");
         head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(64, 0)
-                .addBox(-6.0F, -7.5F, -6.0F, 12.0F, 1.0F, 12.0F), PartPose.ZERO);
+                .addBox(-6.0F, -8.5F, -6.0F, 12.0F, 1.0F, 12.0F), PartPose.ZERO);
         head.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(64, 50)
-                .addBox(-3.0F, -11.5F, -3.0F, 6.0F, 4.0F, 6.0F), PartPose.ZERO);
+                .addBox(-3.0F, -12.5F, -3.0F, 6.0F, 4.0F, 6.0F), PartPose.ZERO);
         PartDefinition body = mesh.getRoot().getChild("body");
         body.addOrReplaceChild("poncho", CubeListBuilder.create().texOffs(64, 16)
                 .addBox(-5.0F, -0.25F, -3.0F, 10.0F, 9.0F, 6.0F), PartPose.ZERO);

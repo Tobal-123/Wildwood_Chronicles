@@ -44,7 +44,8 @@ public final class MythCultures {
 
     static {
         for (String name : new String[] {"greek_meander", "greek_wave", "egyptian_hieroglyph",
-                "egyptian_lotus", "egyptian_geometric"}) {
+                "egyptian_lotus", "egyptian_geometric",
+                "egyptian_mural", "egyptian_mural_offering", "greek_fresco"}) {
             RegistryObject<Block> block = BLOCKS.register(name,
                     () -> new Block(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE)));
             FRIEZES.add(ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));

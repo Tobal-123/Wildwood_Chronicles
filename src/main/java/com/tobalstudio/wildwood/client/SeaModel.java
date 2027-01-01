@@ -4,6 +4,7 @@ import com.tobalstudio.wildwood.myth.SeaMonster;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -37,6 +38,23 @@ public class SeaModel<T extends SeaMonster> extends HierarchicalModel<T> {
                     .texOffs(36, 40).addBox(-4.0F, -5.0F, -8.0F, 8.0F, 6.0F, 10.0F)
                     .texOffs(72, 40).addBox(-3.5F, 1.0F, -8.0F, 7.0F, 2.0F, 8.0F), PartPose.offset(0.0F, -14.0F, 0.0F));
         }
+
+        PartDefinition mujer = root.addOrReplaceChild("mujer", CubeListBuilder.create().texOffs(0, 62).addBox(-4.0F, -24.0F, -2.5F, 8.0F, 24.0F, 5.0F, new CubeDeformation(0.0F))
+		.texOffs(27, 62).addBox(-3.0F, -32.0F, -2.0F, 6.0F, 8.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 8.0F, 0.0F));
+
+		PartDefinition dorso = mujer.addOrReplaceChild("dorso", CubeListBuilder.create().texOffs(48, 62).addBox(-4.0F, -20.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -24.0F, 0.0F));
+
+		PartDefinition cabeza_mujer = dorso.addOrReplaceChild("cabeza_mujer", CubeListBuilder.create().texOffs(73, 62).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.0F))
+		.texOffs(86, 62).addBox(-4.0F, -9.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
+		.texOffs(0, 92).addBox(-4.5F, -10.0F, -4.5F, 9.0F, 2.0F, 9.0F, new CubeDeformation(0.0F))
+		.texOffs(37, 92).addBox(-4.5F, -8.0F, 3.0F, 9.0F, 14.0F, 2.0F, new CubeDeformation(0.0F))
+		.texOffs(60, 92).addBox(3.5F, -8.0F, -1.0F, 1.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
+		.texOffs(71, 92).addBox(-4.5F, -8.0F, -1.0F, 1.0F, 9.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -21.0F, 0.0F));
+
+		PartDefinition brazo_izq = dorso.addOrReplaceChild("brazo_izq", CubeListBuilder.create().texOffs(82, 92).addBox(-2.0F, -1.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, -18.0F, 0.0F));
+
+		PartDefinition brazo_der = dorso.addOrReplaceChild("brazo_der", CubeListBuilder.create().texOffs(95, 92).addBox(-1.0F, -1.0F, -1.5F, 3.0F, 14.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(5.0F, -18.0F, 0.0F));
+
         return LayerDefinition.create(mesh, 128, 128);
     }
 

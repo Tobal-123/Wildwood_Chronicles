@@ -4,6 +4,7 @@ import com.tobalstudio.wildwood.myth.Minotaur;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -31,30 +32,35 @@ public class MinotaurModel extends HierarchicalModel<Minotaur> {
     }
 
     public static LayerDefinition createLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-5.0F, -9.0F, -7.0F, 10.0F, 10.0F, 9.0F)
-                .texOffs(38, 0).addBox(-3.0F, -4.0F, -11.0F, 6.0F, 5.0F, 4.0F), PartPose.offset(0.0F, -8.0F, -2.0F));
-        head.addOrReplaceChild("horns", CubeListBuilder.create()
-                .texOffs(58, 0).addBox(-11.0F, -8.0F, -4.0F, 6.0F, 2.0F, 2.0F)
-                .texOffs(58, 0).addBox(-11.0F, -12.0F, -4.0F, 2.0F, 4.0F, 2.0F)
-                .texOffs(58, 0).addBox(5.0F, -8.0F, -4.0F, 6.0F, 2.0F, 2.0F)
-                .texOffs(58, 0).addBox(9.0F, -12.0F, -4.0F, 2.0F, 4.0F, 2.0F), PartPose.ZERO);
-        root.addOrReplaceChild("body", CubeListBuilder.create()
-                .texOffs(0, 20).addBox(-8.0F, 0.0F, -5.0F, 16.0F, 12.0F, 9.0F)
-                .texOffs(0, 42).addBox(-5.0F, 12.0F, -3.0F, 10.0F, 5.0F, 6.0F), PartPose.offset(0.0F, -8.0F, 0.0F));
-        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
-                .texOffs(52, 20).addBox(-5.0F, -2.0F, -3.0F, 5.0F, 20.0F, 6.0F), PartPose.offset(-8.0F, -6.0F, 0.0F));
-        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
-                .texOffs(52, 20).mirror().addBox(0.0F, -2.0F, -3.0F, 5.0F, 20.0F, 6.0F),
-                PartPose.offset(8.0F, -6.0F, 0.0F));
-        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
-                .texOffs(32, 46).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 15.0F, 6.0F), PartPose.offset(-4.0F, 9.0F, 0.0F));
-        root.addOrReplaceChild("left_leg", CubeListBuilder.create()
-                .texOffs(32, 46).mirror().addBox(-3.0F, 0.0F, -3.0F, 6.0F, 15.0F, 6.0F),
-                PartPose.offset(4.0F, 9.0F, 0.0F));
-        return LayerDefinition.create(mesh, 128, 128);
+		MeshDefinition meshdefinition = new MeshDefinition();
+		PartDefinition partdefinition = meshdefinition.getRoot();
+
+		PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -9.0F, -7.0F, 10.0F, 10.0F, 9.0F, new CubeDeformation(0.0F))
+		.texOffs(38, 0).addBox(-3.0F, -3.0F, -11.0F, 6.0F, 3.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -8.0F, -2.0F));
+
+		PartDefinition horns = head.addOrReplaceChild("horns", CubeListBuilder.create().texOffs(58, 0).addBox(-11.0F, -8.0F, -4.0F, 6.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+		.texOffs(58, 0).addBox(-11.0F, -12.0F, -4.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
+		.texOffs(58, 0).addBox(5.0F, -8.0F, -4.0F, 6.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+		.texOffs(58, 0).addBox(9.0F, -12.0F, -4.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 2.0F, 0.3054F, 0.0F, 0.0F));
+
+		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 20).addBox(-8.0F, 0.0F, -5.0F, 16.0F, 12.0F, 9.0F, new CubeDeformation(0.0F))
+		.texOffs(0, 42).addBox(-5.0F, 12.0F, -3.0F, 10.0F, 5.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -8.0F, 0.0F));
+
+		PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(52, 20).addBox(-5.0F, -2.0F, -3.0F, 5.0F, 20.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(-8.0F, -6.0F, 0.0F));
+
+		PartDefinition left_arm = partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(52, 20).mirror().addBox(0.0F, -2.0F, -3.0F, 5.0F, 20.0F, 6.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(8.0F, -6.0F, 0.0F));
+
+		PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(32, 46).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 15.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(-4.0F, 9.0F, 0.0F));
+
+		PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(32, 46).mirror().addBox(-3.0F, 0.0F, -3.0F, 6.0F, 15.0F, 6.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(4.0F, 9.0F, 0.0F));
+
+		PartDefinition Tail = partdefinition.addOrReplaceChild("Tail", CubeListBuilder.create(), PartPose.offset(0.0F, -8.0F, 0.0F));
+
+		PartDefinition cube_r1 = Tail.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(92, 28).addBox(-2.0F, -3.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 20.0F, 9.0F, -0.6981F, 0.0F, 0.0F));
+
+		PartDefinition Tail_r1 = Tail.addOrReplaceChild("Tail_r1", CubeListBuilder.create().texOffs(77, 6).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 16.0F, 3.0F, -0.48F, 0.0F, 0.0F));
+
+		return LayerDefinition.create(meshdefinition, 128, 128);
     }
 
     @Override
